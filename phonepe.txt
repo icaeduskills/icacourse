@@ -1,0 +1,5 @@
+Merchant Id: ICAEDUSKILLONLINEUAT
+clientId: ICAEDUSKILLONLINEUAT_260
+clientVersion: 1
+clientSecret: NTBlNmQ2YWItZjk0Ny00ZmEyLWEzNzItNjVlMTM3NjZjMTgy
+BaseUrl : https://api.phonepe.com/apis/pg/checkout/v2/pay
