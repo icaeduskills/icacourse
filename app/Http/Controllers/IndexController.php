@@ -95,6 +95,7 @@ class IndexController extends Controller
             $postData["first_name"] = current(explode(" ", $postData["full_name"]));
             unset($nameArray["0"]);
             $postData["last_name"] = implode(" ", $nameArray);
+            $postData["agnyx_status"] = "0";
             $lead = Lead::create($postData);
             return response()->json($lead, $this->_statusOK);
         } catch (\Illuminate\Database\QueryException $e) {
@@ -116,6 +117,9 @@ class IndexController extends Controller
             $updateData['crm_response'] = $ee;
 
             $agnyx = $this->b2cLeadCaptureLeadToAgnyx($lead);
+            
+            $updateData['agnyx_status'] = ($agnyx['code'] == 200)?"1":"0";
+            $updateData['agnyx_response'] = $agnyx;
 
             //$cogno = $this->cognoai_api_calling($lead);
             $updateData['whatsapp_status'] = "0"; //($cogno['status'] == "200")?'1':'0';
